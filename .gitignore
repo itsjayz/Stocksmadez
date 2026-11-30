@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.local
+.env*
+*.tsbuildinfo
+.claude/
+
+# Kept on this computer only: old snapshots, and other companies' designs and screenshots
+backups/
+kubera-design/
+dribbble-design/
+*.png
+*.jpeg
+*.jpg
+!portfolio-dashboard/**/*.png
+
+# Agent tools' own files
+.adal/
+.agents/
+.aider-desk/
+skills-lock.json

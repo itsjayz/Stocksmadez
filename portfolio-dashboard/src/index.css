@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+/* Enough height to pin the chat box. Below it (zoom, landscape) the page scrolls instead. */
+@custom-variant tall (@media (min-height: 640px));
+
+/*
+ * Design tokens. Core colours come from kubera-design/tokens/colors.json.
+ * Extensions (marked) are documented in memory.md because the Kubera palette
+ * has no loss colour and its accent is too dark for text on charcoal.
+ */
+@theme {
+  --font-sans: 'Geist Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-bg: #141414; /* kubera extended #141414 */
+  --color-card: #1c1c1e; /* extension: between #141414 and #222222 */
+  --color-card-2: #242427; /* extension: raised inner surface */
+  --color-line: #333333; /* kubera #333333 */
+  --color-line-strong: #525252; /* kubera border */
+  --color-ink: #ffffff;
+  --color-mute: #b9b9b9; /* kubera text-muted */
+  --color-faint: #999999; /* kubera extended; 6:1 on bg */
+  --color-accent: #2d258d; /* kubera #4200ff, muted: beside white text it was a second bright colour */
+  --color-accent-hover: #372ea3;
+  --color-accent-soft: #a592ff; /* extension: accent for text on dark */
+  --color-gain: #34c46d; /* extension: lighter kubera success #1a9e4b */
+  --color-loss: #ff7a73; /* extension: kubera has no loss colour */
+  --color-warn: #fff589; /* kubera warning */
+
+  --radius-chip: 5px;
+  --radius-inner: 10px;
+  --radius-card: 12px;
+}
+
+:root {
+  color-scheme: dark;
+  --pad: 20px; /* card padding, overridden by density */
+  --gap: 16px;
+}
+[data-density='spacious'] {
+  --pad: 24px;
+  --gap: 20px;
+}
+[data-density='compact'] {
+  --pad: 16px;
+  --gap: 12px;
+}
+[data-density='dense'] {
+  --pad: 12px;
+  --gap: 10px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+/* Dotted pattern fill used under the chart line. */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Taps act at once: no double-tap zoom. Pinch zoom still works. */
+body {
+  touch-action: manipulation;
+}
+
+/*
+ * Light behind the chat box, only while the AI has the emphasis. It sits inside
+ * the composer, so it follows the box. Off-centre on purpose: it should pull the
+ * eye to the box, not fill or balance the screen.
+ */
+.ask-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -84px 0 -116px 0;
+  pointer-events: none;
+  filter: blur(38px);
+}
+.ask-glow > i {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.ask-glow > i:nth-child(1) {
+  inset: 16% 22% 6% 8%;
+  background: radial-gradient(closest-side, rgb(45 37 141 / 1), rgb(45 37 141 / 0.55) 55%, transparent);
+  animation: glow-a 17s ease-in-out infinite alternate;
+}
+.ask-glow > i:nth-child(2) {
+  inset: 30% 4% 0 48%;
+  background: radial-gradient(closest-side, rgb(62 53 166 / 0.8), rgb(45 37 141 / 0.4) 60%, transparent);
+  animation: glow-b 23s ease-in-out infinite alternate;
+}
+.ask-glow > i:nth-child(3) {
+  inset: 4% 34% 40% 34%;
+  background: radial-gradient(closest-side, rgb(130 124 210 / 0.28), transparent);
+  animation: glow-c 29s ease-in-out infinite alternate;
+}
+@keyframes glow-a {
+  from { transform: translate(-5%, 4%) scale(1, 0.92); }
+  to { transform: translate(12%, -7%) scale(1.1, 1.06); }
+}
+@keyframes glow-b {
+  from { transform: translate(6%, -8%) scale(0.94, 1.08); }
+  to { transform: translate(-22%, 10%) scale(1.14, 0.9); }
+}
+@keyframes glow-c {
+  from { transform: translate(-34%, 10%) scale(1); }
+  to { transform: translate(38%, -6%) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-glow > i {
+    animation: none !important;
+  }
+}
